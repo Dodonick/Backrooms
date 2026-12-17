@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#111008">
+<title>BACKROOMS: BEYOND REALITY</title>
+<link rel="stylesheet" href="./game.css?v=0.7.0">
+<link rel="stylesheet" href="./fieldbook.css?v=0.7.0">
+</head>
+<body data-mode="boot">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M10 2h4l.7 2.8 2.1.9 2.6-1.4 2.4 3.8-2.1 2.1v3.6l2.1 2.1-2.4 3.8-2.6-1.4-2.1.9L14 22h-4l-.7-2.8-2.1-.9-2.6 1.4-2.4-3.8 2.1-2.1v-3.6L2.2 8.1l2.4-3.8 2.6 1.4 2.1-.9z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="controls" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></symbol>
+<symbol id="headphones" viewBox="0 0 24 24"><path d="M3 16v-5a9 9 0 0118 0v5M3 13h4v8H5a2 2 0 01-2-2zm18 0h-4v8h2a2 2 0 002-2z"/></symbol>
+<symbol id="lamp" viewBox="0 0 24 24"><path d="M5 2h14v4l-4 5v10H9V11L5 6zM5 6h14m-7 6v2"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 7l-3 7-7 3 3-7z"/></symbol>
+<symbol id="run" viewBox="0 0 24 24"><circle cx="16" cy="4" r="2"/><path d="M3 21l5-3 2-5 5-6 3 5h4M7 11l3-4h5m-5 6 6 3v6M1 6h5M1 14h4"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H3m7-7-7 7 7 7"/></symbol>
+<symbol id="loop" viewBox="0 0 24 24"><path d="M3 9a9 9 0 11.6 8M3 3v6h6"/></symbol>
+<symbol id="tape" viewBox="0 0 30 20"><rect x="1" y="1" width="28" height="18" rx="1"/><circle cx="9" cy="10" r="4"/><circle cx="21" cy="10" r="4"/><path d="M9 6h12M9 14h12"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M8 13V4a1.5 1.5 0 013 0v7-9a1.5 1.5 0 013 0v9-7a1.5 1.5 0 013 0v8-5a1.5 1.5 0 013 0v8a7 7 0 01-7 7H9L2 12q1-3 4-1z"/></symbol>
+<symbol id="gamepad" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q-1 4-4 1l-3-3H9l-3 3q-3 3-4-1l1-6q1-5 4-5zM5 11h4M7 9v4m8-1h.12m2.5-2h.12"/></symbol>
+<symbol id="bagIcon" viewBox="0 0 24 24"><path d="M5 8V6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v2M4 8h16l1 12H3zM4 12h16M8 11v4m8-4v4"/></symbol>
+<symbol id="mapIcon" viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></symbol>
+</defs>
+</svg>
+<canvas id="world"></canvas>
+<output id="perf" hidden></output>
+<div id="shade"></div>
+<div id="scan"></div>
+<div id="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="overlay">
+  <div id="rec"><i></i>REC <time id="time">00:00:00</time></div>
+  <div id="vcr"><span>SP</span><div id="battery"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div id="head"><svg><use href="#headphones"/></svg>Kopfhörer empfohlen</div>
+  <div id="date">17.10.1994</div><div id="version"></div>
+</div>
+<main id="menu" hidden>
+  <div id="brand"><h1 data-text="BACKROOMS">BACKROOMS</h1>
+    <div class="sub"><i></i><strong>BEYOND REALITY</strong><i></i></div>
+  </div>
+  <div class="level"><svg><use href="#tape"/></svg>LEVEL 0 <b>/</b> THE LOBBY</div>
+  <div class="actions">
+    <button class="primary" data-act="load" hidden><svg><use href="#play"/></svg>Weiterspielen</button><button class="primary" data-act="start"><svg><use href="#play"/></svg>Spiel starten</button>
+    <button data-act="settings"><svg><use href="#gear"/></svg>Einstellungen</button>
+    <button data-act="help"><svg><use href="#controls"/></svg>Steuerung</button>
+    <button data-act="storage"><svg><use href="#tape"/></svg>Archiv &amp; Spielstand</button>
+    <button data-act="pad"><svg><use href="#gamepad"/></svg>Controller</button>
+  </div>
+</main>
+<section class="panel" id="restart" hidden>
+  <div class="level">KASSETTE 01</div><h2>Neu anfangen?</h2>
+  <p>Der gespeicherte Durchlauf wird durch eine neue Aufnahme ersetzt.</p>
+  <div class="actions"><button class="primary" data-act="load">Weiterspielen</button><button data-act="fresh">Neu anfangen</button><button data-act="home">Zurück</button></div>
+</section>
+<section class="panel" id="pause" hidden>
+  <div class="level">LEVEL 0 <b>/</b> THE LOBBY</div><h2>Pause</h2>
+  <p id="objective"></p>
+  <div class="actions">
+    <button class="primary" data-act="resume"><svg><use href="#play"/></svg>Fortsetzen</button>
+    <button data-act="settings"><svg><use href="#gear"/></svg>Einstellungen</button>
+    <button data-act="help"><svg><use href="#controls"/></svg>Steuerung</button>
+    <button data-act="pad"><svg><use href="#gamepad"/></svg>Controller</button>
+    <button data-act="bag"><svg><use href="#bagIcon"/></svg>Inventar &amp; Funde</button>
+    <button data-act="atlas"><svg><use href="#mapIcon"/></svg>Karte</button>
+    <button data-act="storage"><svg><use href="#tape"/></svg>Archiv &amp; Spielstand</button>
+    <button id="devEntry" data-act="lab" hidden><svg><use href="#gear"/></svg>Testlabor</button>
+    <button data-act="quit"><svg><use href="#back"/></svg>Zum Hauptmenü</button>
+  </div>
+</section>
+<section class="panel" id="quit" hidden>
+  <div class="level">KASSETTE 01</div><h2>Aufnahme beenden?</h2>
+  <p id="quitText">Du kannst die Aufnahme später im Hauptmenü fortsetzen.</p>
+  <div class="actions"><button class="primary" data-act="resume">Weiterspielen</button><button data-act="home">Zum Hauptmenü</button></div>
+</section>
+<section class="panel" id="lab" hidden>
+  <div class="level">LEVEL 0 <b>/</b> ENTWICKLERMODUS</div><h2>Testlabor</h2>
+  <div id="labInfo"></div>
+  <div class="fields"><label>Zufallsereignisse<input id="eventRate" type="range" min="0" max="300" step="25"><output></output></label></div>
+  <div class="level">BEGEGNUNGEN</div><div class="trials" id="visits"></div>
+  <div class="level">UMGEBUNG</div><div class="trials" id="effects"></div>
+  <div class="level">ERKUNDUNG · TESTKOPIE</div>
+  <p>Die Ortswechsel und Tests laufen auf einer Kopie. Im Hauptmenü bleibt dein regulärer Stand erhalten.</p>
+  <div id="expTests">
+    <button data-act="try-diary">Feldbett</button><button data-act="try-relay">Schalter</button>
+    <button data-act="try-terminal">Leitstelle</button><button data-act="try-drawer">Schublade</button>
+    <button data-act="try-cabinet">Kassette B</button><button data-act="try-service">Tür 317</button>
+    <button data-act="try-clock">Uhr mit Schlüssel</button><button data-act="try-line">Leitungsrätsel</button>
+    <button data-act="try-end">Letzter Ausgang</button><button data-act="try-kit">Ausrüstung</button>
+    <button data-act="try-restore">Speichertest</button><button id="undoTrial" data-act="try-stop">Test beenden</button>
+  </div>
+  <button data-act="pause"><svg><use href="#back"/></svg>Zurück</button>
+</section>
+<section class="panel" id="settings"  hidden>
+  <div class="level">BAND 01 <b>/</b> BILD & TON</div><h2>Einstellungen</h2>
+  <div class="fields">
+    <label>Lautstärke<input type="range" id="volume" min="0" max="100"><output></output></label>
+    <label>Maus & Touch<input type="range" id="sensitivity" min="15" max="180" step="5"><output></output></label>
+    <label>Helligkeit<input type="range" id="brightness" min="65" max="145" step="5"><output></output></label>
+    <label>VHS-Effekte<input type="range" id="film" min="0" max="100" step="5"><output></output></label>
+    <label>Kamerawippen<input type="range" id="bob" min="0" max="100" step="5"><output></output></label>
+    <label>Sichtfeld (vertikal)<input type="range" id="fov" min="52" max="90" step="1"><output></output></label>
+    <label>Grafikqualität<select id="quality"><option value="0">Niedrig</option><option value="1">Mittel</option><option value="2">Hoch</option><option value="3">Ultra</option></select></label>
+    <label>Renderauflösung<input type="range" id="scale" min="60" max="120" step="5"><output></output></label>
+    <label>Auflösung automatisch anpassen<input id="autoScale" type="checkbox"></label>
+    <label>Rechter Touchstick<input type="checkbox" id="rightStick"></label>
+    <label>Lichtflackern reduzieren<input id="gentle" type="checkbox"></label>
+    <label>Minikarte<input id="minimap" type="checkbox"></label>
+    <label>Entwicklermodus<input id="developer" type="checkbox"></label>
+    <label>Leistungsanzeige<input id="metrics" type="checkbox"></label>
+  </div>
+  <button data-act="back"><svg><use href="#back"/></svg>Zurück</button>
+</section>
+<section class="panel" id="help" hidden>
+  <div class="level">KASSETTE 01</div><h2>Steuerung</h2>
+  <p>Folge dem Klingeln. Die Minikarte merkt sich erkundete Wege. Die Signalrichtung hilft beim nächsten Ziel. Tippe auf die Minikarte für die Übersicht oder auf die Tasche für Funde. Am Controller öffnet ↑ die Karte und → das Inventar. Mit M und I geht es an der Tastatur.</p>
+  <div class="fields" id="keys">
+    <div>Gehen <b>W A S D</b></div><div>Umsehen <b>Maus / Ziehen</b></div>
+    <div>Sprinten <b>Umschalt</b></div><div>Benutzen <b>E</b></div>
+    <div>Taschenlampe <b>F</b></div><div>Signalrichtung <b>Q</b></div><div>Fokussieren / ducken <b>Z / C</b></div><div>Pause <b>Esc / P</b></div>
+  </div>
+  <div class="fields" id="gestures">
+    <div>Gehen <b>Linker Stick</b></div><div>Umsehen <b>Stick oder wischen</b></div>
+    <div>Sprinten <svg><use href="#run"/></svg></div>
+    <div>Schleichen <b>Neben Sprint</b></div>
+    <div>Benutzen <svg><use href="#hand"/></svg></div>
+    <div>Taschenlampe <svg><use href="#lamp"/></svg></div><div>Signalrichtung <svg><use href="#compass"/></svg></div>
+  </div>
+  <div class="fields" id="padHelp">
+    <div>Laufen / umsehen <b>Linker / rechter Stick</b></div>
+    <div>Sprint dosieren / umschalten <b>R2 / L3</b></div>
+    <div>Fokussieren / Blick zentrieren <b>L2 / R3</b></div>
+    <div>Benutzen / ducken <b>✕ / ○ halten</b></div>
+    <div>Lampe / Richtung <b>□ oder R1 / △ oder L1</b></div>
+    <div>Pause <b>Options / ↓</b></div>
+  </div>
+  <p>Der Akku lädt bei ausgeschalteter Lampe. Unter „Einstellungen“ lässt sich das Lichtflackern reduzieren.</p>
+  <button data-act="back"><svg><use href="#back"/></svg>Zurück</button>
+</section>
+<section class="panel" id="pad" hidden>
+  <div class="level">EINGABE <b>/</b> LIVE-TEST</div><h2>Controller</h2>
+  <p id="connected"></p>
+  <div id="tester">
+    <div class="scope" id="ls"><i></i><em>L</em></div>
+    <div class="readout">
+      <div><b>L2</b><meter min="0" max="1" value="0"></meter><output>0 %</output></div>
+      <div><b>R2</b><meter min="0" max="1" value="0"></meter><output>0 %</output></div>
+      <small id="held">Keine Taste gedrückt</small>
+    </div>
+    <div class="scope" id="rs"><i></i><em>R</em></div>
+  </div>
+  <div class="fields">
+    <button id="testKeys" type="button">Alle Tasten testen</button>
+    <label>Belegung<select id="layout"><option value="0">Automatisch</option><option value="1">Standard</option><option value="2">Sony HID</option><option value="3">A / B tauschen</option></select></label>
+    <label>Totzone links<input type="range" min="0" max="40" id="leftDead"><output></output></label>
+    <label>Totzone rechts<input type="range" min="0" max="40" id="rightDead"><output></output></label>
+    <label>Kameratempo<input type="range" min="25" max="200" step="5" id="lookSpeed"><output></output></label>
+    <label>Horizontal invertieren<input type="checkbox" id="invertX"></label>
+    <label>Vertikal invertieren<input type="checkbox" id="invertY"></label>
+  </div>
+  <button data-act="back"><svg><use href="#back"/></svg>Zurück</button>
+</section>
+<div id="padNav" hidden>↑ ↓ Auswahl　← → Wert　✕ OK　○ Zurück</div>
+<div id="status" role="status" hidden></div>
+<button id="soundGate" hidden>Tippen für Ton</button>
+<section class="panel" id="end" hidden>
+  <div class="level"><svg><use href="#tape"/></svg> ENDE DER AUFNAHME</div><h2>Kein Signal</h2>
+  <p id="endingText"></p><div class="level" id="endingTag">LEVEL 0 · VORLÄUFIGES ENDE</div><p id="stats"></p>
+  <div class="actions"><button class="primary" data-act="load"><svg><use href="#play"/></svg>Weiter erkunden</button><button data-act="start"><svg><use href="#loop"/></svg>Erneut spielen</button>
+  <button data-act="home"><svg><use href="#back"/></svg>Hauptmenü</button></div>
+</section>
+<section id="storage" class="panel" hidden>
+  <div class="level">BANDVERWALTUNG</div><h2>Archiv &amp; Spielstand</h2>
+  <p id="saveInfo"></p>
+  <div class="actions">
+    <button data-act="archive" class="primary">Fundarchiv</button>
+    <button data-act="saveFile">Sicherung exportieren</button>
+    <button data-act="openFile">Sicherung importieren</button>
+    <button data-act="back"><svg><use href="#back"/></svg>Zurück</button>
+  </div>
+  <p id="storageHint"></p>
+</section>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<section id="confirmFile" class="panel" hidden>
+  <div class="level">SICHERUNG GEPRÜFT</div><h2>Aufnahme ersetzen?</h2>
+  <p id="importInfo"></p><p>Lokaler Spielstand, Archiv und Einstellungen werden ersetzt. Die Seite startet anschließend neu.</p>
+  <div class="actions"><button data-act="back">Abbrechen</button><button data-act="confirmFile" class="primary">Import bestätigen</button></div>
+</section>
+<section class="panel binder" id="atlas" hidden>
+  <div class="ribbon"><div class="level">00 &nbsp; / &nbsp; ERKUNDETE WEGE</div><button data-act="back"><svg><use href="#back"/></svg>Zurück</button></div>
+  <canvas id="chart" aria-label="Erkundete Wege und Fundorte mit Norden oben"></canvas>
+  <footer><span id="coords"></span><button id="zoom" data-act="zoom">Ausschnitt vergrößern</button></footer>
+</section>
+<section class="panel binder" id="book" hidden>
+  <div class="ribbon"><div class="level" id="bookLabel"></div><button data-act="back"><svg><use href="#back"/></svg>Zurück</button></div>
+  <div id="spread">
+    <nav id="shelf" aria-label="Funde"></nav>
+    <article id="artifact">
+      <div id="drawing"><canvas id="objectArt" width="640" height="336"></canvas></div>
+      <div class="level" id="location"></div><h2 id="itemTitle"></h2>
+      <p id="itemText"></p>
+      <div class="buttons">
+        <button data-act="apply" id="apply" class="primary"></button>
+        <button data-act="flip" id="flip"></button>
+      </div>
+      <progress id="tapeTime" max="1" value="0" hidden></progress>
+    </article>
+  </div>
+</section>
+<div id="hud">
+ <aside id="devMeter" hidden></aside>
+ <canvas id="map" data-act="atlas" role="button" width="300" height="300" aria-label="Erkundete Wege"></canvas>
+ <div id="reticle"></div><div id="task"></div><div id="hint"></div><div id="subtitle"></div>
+ <div id="bearing"><svg viewBox="0 0 24 24"><path d="M12 2l8 19-8-4-8 4z" fill="currentColor"/></svg><span></span></div>
+ <div id="touch">
+   <button id="tbag" data-act="bag" aria-label="Inventar"><svg><use href="#bagIcon"/></svg></button>
+   <button id="tpause" data-act="pause" aria-label="Pause">Ⅱ</button>
+   <div id="stick"><i></i></div><div id="aim"><i></i></div>
+   <button id="tsprint" aria-label="Sprint"><svg><use href="#run"/></svg></button>
+   <button id="tsneak" aria-label="Schleichen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="5" r="2"/><path d="M4 13l3-5 5-.5 3 5 5-1M12 8l-4 6 6 1 4 5M8 14l-2 6H2"/></svg></button>
+   <button id="tflash" data-act="torch" aria-label="Lampe"><svg><use href="#lamp"/></svg></button>
+   <button id="tcompass" data-act="guide" aria-label="Signalrichtung"><svg><use href="#compass"/></svg></button>
+   <button id="tuse" data-act="use" aria-label="Benutzen"><svg><use href="#hand"/></svg></button>
+ </div>
+</div>
+<div id="boot"><div><b>Band wird eingelegt …</b><p>Falls der Start hängen bleibt, öffne die Pages-Adresse in Safari und prüfe die Upload-Dateien.</p></div></div>
+<script type="module" src="./main.js?v=0.7.0"></script>
+
+</body></html>
